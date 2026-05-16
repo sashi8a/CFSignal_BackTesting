@@ -1,0 +1,47 @@
+data:
+  region: europe
+  loader: real_local
+  forecast_path: "/Users/sashi_ayyalasomayajula/Downloads/Wind CFR Forecast 2019-2026.csv"
+  history_path: "/Users/sashi_ayyalasomayajula/Downloads/Historical CFR 1979 to 2026.csv"
+  market_paths:
+    INRG: "/Users/sashi_ayyalasomayajula/Downloads/INRG_L.csv"
+    EXH1: "/Users/sashi_ayyalasomayajula/Downloads/EXH1_DE.csv"
+  market_asset_order:
+    - INRG
+    - EXH1
+  cash_asset_name: cash_proxy
+  default_confidence: 1.0
+  aggregation_method: historical_mean_actual_cfr
+
+model:
+  source: external
+  name: external_country_forecast
+  horizon: 1
+  target_column: europe_actual_cfr
+  signal_name: europe_weighted_solar_cfr_forecast
+
+strategy:
+  name: risk_on_off
+  rebalance_frequency: D
+  params:
+    upper_threshold: 0.17
+
+backtest:
+  transaction_cost_bps: 5.0
+  slippage_bps: 2.0
+  rebalance_lag: 1
+  initial_capital: 1000000.0
+  allow_short: false
+
+split:
+  backtest_start_date: "2019-03-01"
+  backtest_end_date: "2026-03-31"
+
+run:
+  run_name: europe_real_solar
+  output_root: runs
+  save_forecasts: true
+  save_weights: true
+  metadata:
+    objective: real_data_experiment
+    note: Europe weighted CFR signal against clean energy and Europe energy proxies

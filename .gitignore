@@ -1,0 +1,16 @@
+.DS_Store
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.venv/
+venv/
+
+src/*.egg-info/
+src/cfsignal_backtesting.egg-info/
+
+runs/
+
+.ipynb_checkpoints/

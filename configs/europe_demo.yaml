@@ -1,0 +1,54 @@
+data:
+  region: europe
+  loader: demo
+  frequency: D
+  start_date: "2020-01-01"
+  end_date: "2023-12-31"
+  assets:
+    - renewables_proxy
+    - fossil_proxy
+    - cash_proxy
+
+model:
+  name: rolling_mean
+  horizon: 1
+  target_column: wind_capacity_factor
+  signal_name: wind_capacity_factor_forecast
+  params:
+    window: 14
+
+strategy:
+  name: signal_threshold
+  rebalance_frequency: W-FRI
+  params:
+    renewable_asset: renewables_proxy
+    fossil_asset: fossil_proxy
+    cash_asset: cash_proxy
+    upper_threshold: 0.57
+    lower_threshold: 0.43
+    renewable_weight: 0.75
+    fossil_weight: 0.15
+    neutral_weight: 0.50
+
+backtest:
+  transaction_cost_bps: 5.0
+  slippage_bps: 2.0
+  rebalance_lag: 1
+  initial_capital: 1000000.0
+  allow_short: false
+
+split:
+  train_fraction: 0.50
+  validation_fraction: 0.15
+  test_fraction: 0.15
+  backtest_fraction: 0.20
+  min_train_size: 90
+
+run:
+  run_name: europe_demo
+  output_root: runs
+  save_forecasts: true
+  save_weights: true
+  metadata:
+    objective: course_project
+    note: Europe-first synthetic demo configuration
